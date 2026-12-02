@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: wave-db
+  name: wave-demo-db
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
@@ -10,7 +10,7 @@ spec:
   source:
     repoURL: https://github.com/Pebintk/argocd-lab.git
     targetRevision: HEAD
-    path: apps/wave-db
+    path: apps/wave-demo-db
   destination:
     server: https://kubernetes.default.svc
     namespace: wave-demo

@@ -1,7 +1,7 @@
 apiVersion: argoproj.io/v1alpha1
 kind: Application
 metadata:
-  name: wave-db
+  name: wave-demo
   namespace: argocd
   finalizers:
     - resources-finalizer.argocd.argoproj.io
@@ -16,3 +16,5 @@ spec:
     namespace: wave-demo
   syncPolicy:
     automated: {selfHeal: true, prune: true}
+    syncOptions:
+      - CreateNamespace=true
